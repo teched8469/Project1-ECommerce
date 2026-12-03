@@ -6,7 +6,19 @@ import { ApiError } from '../utils/helpers.js';
 // The frontend sends it back in the X-CSRF-Token header. A malicious site can't read it, so can't forge it.
 export function issueCsrf(req, res) {
   const token = crypto.randomBytes(24).toString('hex');
-  res.cookie('csrf_token', token, { httpOnly: true, sameSite: 'lax', secure: config.isProd, path: '/' });
+  // res.cookie('csrf_token', token, { httpOnly: true, sameSite: 'lax', secure: config.isProd, path: '/' });
+  // res.cookie('csrf_token', token, {
+  //   httpOnly: true,
+  //   sameSite: 'none',
+  //   secure: true,
+  //   path: '/'
+  // });
+  res.cookie('csrf_token', token, {
+    httpOnly: true,
+    sameSite: 'none',
+    secure: true,
+    path: '/'
+  });
   res.json({ csrfToken: token });
 }
 
