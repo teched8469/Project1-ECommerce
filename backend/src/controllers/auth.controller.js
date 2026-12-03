@@ -8,7 +8,14 @@ import { sendPasswordResetEmail } from '../utils/mailer.js';
 import { registerSchema, loginSchema, forgotSchema, resetSchema } from '../validators/schemas.js';
 
 // The login token lives in an HTTP-only cookie, so JavaScript in the browser can never read it.
-const cookieOptions = { httpOnly: true, sameSite: 'lax', secure: config.isProd, maxAge: config.cookieMaxAgeMs, path: '/' };
+// const cookieOptions = { httpOnly: true, sameSite: 'lax', secure: config.isProd, maxAge: config.cookieMaxAgeMs, path: '/' };
+const cookieOptions = {
+  httpOnly: true,
+  sameSite: 'none',
+  secure: true,
+  maxAge: config.cookieMaxAgeMs,
+  path: '/'
+};
 const startSession = (res, userId) =>
   res.cookie('token', jwt.sign({ sub: userId }, config.jwtSecret, { expiresIn: '7d' }), cookieOptions);
 
